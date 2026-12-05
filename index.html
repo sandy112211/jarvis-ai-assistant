@@ -1,40 +1,61 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>JARVIS AI Assistant</title>
-  <link rel="stylesheet" href="style.css">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#06111d">
+  <title>JARVIS — Personal AI</title>
+  <link rel="stylesheet" href="./style.css">
 </head>
 <body>
-  <main class="container">
-    <header>
-      <p class="eyebrow">PERSONAL OFFLINE AI</p>
-      <h1>J.A.R.V.I.S</h1>
-      <p class="subtitle">JUST A RATHER VERY INTELLIGENT SYSTEM</p>
+  <main class="shell">
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-mark">J</div>
+        <div><div class="brand-name">J.A.R.V.I.S</div><div class="brand-sub">PERSONAL AI SYSTEM</div></div>
+      </div>
+      <div class="status"><span class="status-dot"></span><span id="statusText">NOT LOADED</span></div>
     </header>
 
-    <div class="orb" aria-hidden="true"><div class="orb-core"></div></div>
-    <p id="status" role="status">READY · LOCAL ASSISTANT</p>
-
-    <section id="chat" class="chat" aria-live="polite">
-      <div class="message jarvis">Hello! I'm JARVIS. Type a message and I'll respond using your local AI model.</div>
+    <section class="hero">
+      <div class="orb-wrap"><div class="orb"><div class="orb-inner"></div></div></div>
+      <p class="eyebrow">YOUR PRIVATE BROWSER ASSISTANT</p>
+      <h1>At your service.</h1>
+      <p class="intro">An AI assistant that runs on your device. No account, no API key, no paid AI service.</p>
+      <div class="model-panel">
+        <div class="model-info">
+          <span class="model-label">LOCAL AI MODEL</span>
+          <strong id="modelName">Llama 3.2 · 1B</strong>
+          <span id="modelStatus" class="model-hint">Load the model to begin. First download requires internet.</span>
+        </div>
+        <button id="loadModel" class="primary">LOAD JARVIS</button>
+      </div>
+      <div class="progress-wrap" id="progressWrap" hidden>
+        <div class="progress-track"><div id="progressBar"></div></div>
+        <div id="progressText">Preparing local AI…</div>
+      </div>
     </section>
 
-    <form id="chat-form" class="controls">
-      <input id="message" type="text" placeholder="Ask JARVIS something..." autocomplete="off" maxlength="4000">
-      <button id="send" type="submit">SEND</button>
-    </form>
+    <section class="workspace">
+      <div class="chat-head"><div><span class="eyebrow">CONVERSATION</span><h2>Chat with JARVIS</h2></div><button id="clearChat" class="quiet">CLEAR</button></div>
+      <div id="chat" class="chat" aria-live="polite">
+        <div class="bubble assistant"><span class="speaker">JARVIS</span>Hello. Load my local AI model above, and then ask me anything.</div>
+      </div>
+      <form id="chatForm" class="composer">
+        <input id="messageInput" type="text" placeholder="Load JARVIS first…" autocomplete="off" maxlength="2000" disabled>
+        <button id="sendButton" class="send" type="submit" disabled>SEND <span>➜</span></button>
+      </form>
+      <div class="tools-row">
+        <label class="toggle"><input id="voiceToggle" type="checkbox" checked><span>Speak replies</span></label>
+        <button id="micButton" class="quiet" type="button" title="Microphone support depends on your browser">🎙 VOICE INPUT</button>
+      </div>
+    </section>
 
-    <div class="actions">
-      <button data-app="notepad">NOTEPAD</button>
-      <button data-app="calculator">CALCULATOR</button>
-      <button data-app="explorer">FILE EXPLORER</button>
-      <button data-site="youtube">YOUTUBE</button>
-      <button data-site="google">GOOGLE</button>
-    </div>
-    <p class="note">Runs on this computer. Ollama must be installed and running.</p>
+    <footer>
+      <p>JARVIS runs AI locally in your browser using WebGPU. Your messages are not sent to an AI API.</p>
+      <p class="footnote">First model download needs internet and may be large. Offline use works after the model is cached, while browser storage remains available. WebGPU-compatible browser and suitable hardware required.</p>
+    </footer>
   </main>
-  <script src="script.js"></script>
+  <script type="module" src="./app.js"></script>
 </body>
 </html>

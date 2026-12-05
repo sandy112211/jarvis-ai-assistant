@@ -1,27 +1,36 @@
-# JARVIS AI Assistant
+# JARVIS — GitHub Pages Edition
 
-A beginner-friendly local AI assistant for Windows using Node.js, Express, and Ollama.
+A static, browser-based personal assistant. No Node.js server, Ollama installation, API key, or paid AI API is required.
 
-## Requirements
+## Publish on GitHub Pages
 
-- Windows 10/11
-- Node.js 18 or newer (Node.js 20 LTS recommended)
-- Ollama
-- A downloaded model: `ollama pull llama3.2:3b`
+1. Upload `index.html`, `style.css`, `app.js`, and `.nojekyll` to the **repository root** (same level as README).
+2. Open repository **Settings → Pages**.
+3. Under **Build and deployment**, choose **Deploy from a branch**.
+4. Choose branch `main` and folder `/ (root)`, then Save.
+5. Wait for deployment. GitHub displays the public website URL in the Pages settings.
 
-## Run locally
+## Use JARVIS
 
-1. Open Command Prompt in this project folder.
-2. Run `npm install`.
-3. Make sure Ollama is running.
-4. Run `ollama pull llama3.2:3b` once if the model is not installed.
-5. Run `npm start`.
-6. Open http://127.0.0.1:3000 in your browser.
+1. Open the published website in a recent Chrome or Edge browser.
+2. Click **LOAD JARVIS**.
+3. Wait for the first model download and initialization. Keep the tab open.
+4. Once ready, type a message and press Send.
 
-The AI chat and app-launching backend are local to your computer. GitHub Pages can host only the static interface; it cannot run this Node.js/Ollama backend.
+## Important limitations
 
-## Notes
+- GitHub Pages serves static files; it does not run Node.js or Ollama.
+- AI runs locally in the browser with WebLLM/WebGPU. A supported browser and compatible graphics hardware are required.
+- The model must be downloaded once while online. Afterward, it may work offline from browser cache, as long as the browser retains the model files and the site has been loaded before.
+- The first model download can be large and may take time.
+- Speech output uses voices installed in the browser/operating system. A female voice is selected when a matching voice is available.
+- Microphone recognition depends on browser support and may use online services; it is not guaranteed to work offline.
+- A normal website cannot launch arbitrary Windows applications such as Notepad or Calculator. Browser security prevents that.
+- No chat history is saved permanently in this starter version. Clearing or refreshing the page may reset the conversation.
 
-- Voice output uses the voices installed in your browser/Windows. The selected voice may not be female on every computer.
-- This starter version uses typed chat, not offline microphone recognition.
-- App and website buttons use a small allowlist. Do not expose this local server directly to the public internet.
+## Files
+
+- `index.html` — page structure
+- `style.css` — JARVIS interface
+- `app.js` — local browser AI, chat, and voice output
+- `.nojekyll` — tells GitHub Pages not to run Jekyll processing
