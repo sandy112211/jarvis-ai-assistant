@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>JARVIS AI Assistant</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="container">
+    <header>
+      <p class="eyebrow">PERSONAL OFFLINE AI</p>
+      <h1>J.A.R.V.I.S</h1>
+      <p class="subtitle">JUST A RATHER VERY INTELLIGENT SYSTEM</p>
+    </header>
+    <div class="orb" aria-hidden="true"><div class="orb-core"></div></div>
+    <p id="status" role="status">READY · LOCAL ASSISTANT</p>
+    <section id="chat" class="chat" aria-live="polite">
+      <div class="message jarvis">Hello! I'm JARVIS. Type a message and I'll respond using your local AI model.</div>
+    </section>
+    <form id="chat-form" class="controls">
+      <input id="message" type="text" placeholder="Ask JARVIS something..." autocomplete="off" maxlength="4000">
+      <button id="send" type="submit">SEND</button>
+    </form>
+    <div class="actions">
+      <button data-app="notepad">NOTEPAD</button>
+      <button data-app="calculator">CALCULATOR</button>
+      <button data-app="explorer">FILE EXPLORER</button>
+      <button data-site="youtube">YOUTUBE</button>
+      <button data-site="google">GOOGLE</button>
+    </div>
+    <p class="note">Runs on this computer. Ollama must be installed and running.</p>
+  </main>
+  <script src="script.js"></script>
+</body>
+</html>
