@@ -1,0 +1,37 @@
+* { box-sizing: border-box; }
+:root { color-scheme: dark; }
+body {
+  margin: 0; min-height: 100vh; padding: 28px 14px;
+  background: radial-gradient(circle at 50% 25%, #102b43, #030a12 65%);
+  color: #bcefff; font-family: "Segoe UI", Arial, sans-serif;
+  display: flex; justify-content: center; align-items: center;
+}
+.container { width: 100%; max-width: 850px; text-align: center; }
+.eyebrow { color: #58dfff; letter-spacing: 5px; font-size: 11px; }
+h1 { margin: 8px 0; font-size: clamp(36px, 8vw, 58px); letter-spacing: 12px; color: #e3faff; text-shadow: 0 0 22px #00cfff; }
+.subtitle { color: #7caabe; font-size: 10px; letter-spacing: 3px; }
+.orb {
+  width: 132px; height: 132px; margin: 30px auto 16px; border-radius: 50%;
+  border: 2px solid #19cfff; display: grid; place-items: center;
+  box-shadow: 0 0 24px #00bde9, inset 0 0 24px #087b9c;
+  animation: pulse 2.5s ease-in-out infinite;
+}
+.orb-core { width: 72px; height: 72px; border: 2px solid #9cf3ff; border-radius: 50%; box-shadow: 0 0 24px #00cfff; }
+@keyframes pulse { 50% { box-shadow: 0 0 48px #00cfff, inset 0 0 34px #087b9c; } }
+#status { font-size: 11px; letter-spacing: 2px; color: #70dfff; }
+.chat {
+  height: 280px; overflow-y: auto; text-align: left; margin: 24px 0 14px;
+  padding: 14px; border: 1px solid #12617c; border-radius: 12px;
+  background: rgba(1, 15, 27, .88);
+}
+.message { padding: 11px 13px; margin: 8px 0; border-radius: 9px; line-height: 1.5; white-space: pre-wrap; overflow-wrap: anywhere; }
+.jarvis { background: #092b40; color: #bcefff; }
+.user { background: #12445b; color: white; }
+.controls { display: flex; gap: 9px; }
+input { flex: 1; min-width: 0; padding: 14px; border: 1px solid #1686a7; border-radius: 8px; background: #061827; color: white; }
+button { padding: 11px 14px; margin: 4px; border: 1px solid #1bbde8; border-radius: 8px; background: #07516c; color: white; cursor: pointer; }
+button:hover { background: #087b9e; }
+button:disabled { opacity: .55; cursor: wait; }
+.actions { margin-top: 13px; }
+.note { color: #66899b; font-size: 12px; }
+@media (max-width: 520px) { .actions button { font-size: 11px; } .chat { height: 240px; } }
